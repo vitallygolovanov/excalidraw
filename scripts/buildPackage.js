@@ -37,6 +37,13 @@ const getConfig = (outdir) => ({
   loader: {
     ".woff2": "file",
   },
+  // [fork:no-host-react-compiler] The host app resolves this package by real path outside
+  // node_modules, so Next runs its React Compiler over the bundle; a library should not depend on its
+  // host's compiler. The case that showed it: Next 16.5's Rust port renamed `class _History` but not
+  // the references inside its arrow functions, so undo threw `_History is not defined`.
+  banner: {
+    js: '"use no memo";',
+  },
 });
 
 function buildDev(config) {
